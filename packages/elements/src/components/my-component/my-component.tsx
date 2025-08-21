@@ -1,4 +1,4 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, Watch, h } from '@stencil/core';
 import { format } from '../../utils/utils';
 
 /**
@@ -14,6 +14,10 @@ export class MyComponent {
    * The first name
    */
   @Prop() first!: string;
+  @Watch('first')
+  firstChanged() {
+    console.log('CHANGE', this.first);
+  }
 
   /**
    * The middle name
@@ -26,7 +30,15 @@ export class MyComponent {
   @Prop() last: string;
 
   connectedCallback() {
-    console.log('Lib configuration', window.libElementsConfig);
+    console.log('connectedCallback', this.first);
+  }
+
+  componentWillLoad() {
+    console.log('componentWillLoad', this.first);
+  }
+
+  componentDidLoad() {
+    console.log('componentDidLoad', this.first);
   }
 
   private getText(): string {
@@ -34,6 +46,7 @@ export class MyComponent {
   }
 
   render() {
+    console.log('render', this.first);
     return <div>Hello, World! I'm {this.getText()}</div>;
   }
 }
