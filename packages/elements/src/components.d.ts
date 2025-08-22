@@ -12,6 +12,7 @@ export namespace Components {
     interface MyButton {
         /**
           * If `true`, the user cannot interact with the button.
+          * @default false
          */
         "disabled": boolean;
     }
@@ -45,12 +46,14 @@ export namespace Components {
         "increment": (step?: number) => Promise<void>;
         /**
           * Counter initial value
+          * @default 0
          */
         "initialValue": number;
     }
     interface MyIcon {
         /**
           * The alternative name of the icon
+          * @default ''
          */
         "alt": string;
         /**
@@ -67,31 +70,6 @@ export namespace Components {
      * @customTag This is a custom tag for the documentation
      */
     interface MyLayout {
-    }
-    /**
-     * Format a date into an inlined text
-     */
-    interface ObDateTime {
-        /**
-          * Date to render. Can be provided as Date object, ISO format or as number of milliseconds since January 1, 1970, UTC
-         */
-        "date": Date | string | number;
-        /**
-          * Hide the seconds in the time
-         */
-        "hideSeconds": boolean;
-        /**
-          * Hide the time to show only the date When true, the `hideSeconds`and `hideTimezone` attributes are ignored
-         */
-        "hideTime": boolean;
-        /**
-          * Hide the timezone in the time
-         */
-        "hideTimezone": boolean;
-        /**
-          * Hide the year in the date
-         */
-        "hideYear": boolean;
     }
 }
 export interface MyCounterCustomEvent<T> extends CustomEvent<T> {
@@ -150,22 +128,12 @@ declare global {
         prototype: HTMLMyLayoutElement;
         new (): HTMLMyLayoutElement;
     };
-    /**
-     * Format a date into an inlined text
-     */
-    interface HTMLObDateTimeElement extends Components.ObDateTime, HTMLStencilElement {
-    }
-    var HTMLObDateTimeElement: {
-        prototype: HTMLObDateTimeElement;
-        new (): HTMLObDateTimeElement;
-    };
     interface HTMLElementTagNameMap {
         "my-button": HTMLMyButtonElement;
         "my-component": HTMLMyComponentElement;
         "my-counter": HTMLMyCounterElement;
         "my-icon": HTMLMyIconElement;
         "my-layout": HTMLMyLayoutElement;
-        "ob-date-time": HTMLObDateTimeElement;
     }
 }
 declare namespace LocalJSX {
@@ -175,6 +143,7 @@ declare namespace LocalJSX {
     interface MyButton {
         /**
           * If `true`, the user cannot interact with the button.
+          * @default false
          */
         "disabled"?: boolean;
     }
@@ -198,6 +167,7 @@ declare namespace LocalJSX {
     interface MyCounter {
         /**
           * Counter initial value
+          * @default 0
          */
         "initialValue"?: number;
         /**
@@ -208,6 +178,7 @@ declare namespace LocalJSX {
     interface MyIcon {
         /**
           * The alternative name of the icon
+          * @default ''
          */
         "alt"?: string;
         /**
@@ -225,38 +196,12 @@ declare namespace LocalJSX {
      */
     interface MyLayout {
     }
-    /**
-     * Format a date into an inlined text
-     */
-    interface ObDateTime {
-        /**
-          * Date to render. Can be provided as Date object, ISO format or as number of milliseconds since January 1, 1970, UTC
-         */
-        "date": Date | string | number;
-        /**
-          * Hide the seconds in the time
-         */
-        "hideSeconds"?: boolean;
-        /**
-          * Hide the time to show only the date When true, the `hideSeconds`and `hideTimezone` attributes are ignored
-         */
-        "hideTime"?: boolean;
-        /**
-          * Hide the timezone in the time
-         */
-        "hideTimezone"?: boolean;
-        /**
-          * Hide the year in the date
-         */
-        "hideYear"?: boolean;
-    }
     interface IntrinsicElements {
         "my-button": MyButton;
         "my-component": MyComponent;
         "my-counter": MyCounter;
         "my-icon": MyIcon;
         "my-layout": MyLayout;
-        "ob-date-time": ObDateTime;
     }
 }
 export { LocalJSX as JSX };
@@ -278,10 +223,6 @@ declare module "@stencil/core" {
              * @customTag This is a custom tag for the documentation
              */
             "my-layout": LocalJSX.MyLayout & JSXBase.HTMLAttributes<HTMLMyLayoutElement>;
-            /**
-             * Format a date into an inlined text
-             */
-            "ob-date-time": LocalJSX.ObDateTime & JSXBase.HTMLAttributes<HTMLObDateTimeElement>;
         }
     }
 }
